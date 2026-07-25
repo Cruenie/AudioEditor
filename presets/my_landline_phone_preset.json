@@ -1,0 +1,11 @@
+{
+  "name": "My Landline Phone",
+  "version": "1.0",
+  "created": "2026-07-25T08:59:31.974Z",
+  "settings": {
+    "highpassCutoff": 310,
+    "lowpassCutoff": 1250,
+    "noiseType": "brown",
+    "noiseVolume": 0.03
+  }
+}

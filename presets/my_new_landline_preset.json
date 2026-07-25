@@ -1,0 +1,14 @@
+{
+  "name": "My New Landiline",
+  "version": "1.0",
+  "created": "2026-07-25T09:15:19.065Z",
+  "settings": {
+    "inputGainDb": 20,
+    "highpassCutoff": 650,
+    "lowpassCutoff": 800,
+    "lowShelfGainDb": 12,
+    "highShelfGainDb": -10,
+    "noiseType": "brown",
+    "noiseVolume": 0.02
+  }
+}

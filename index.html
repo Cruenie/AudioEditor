@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Audio FX & Environmental Filter Workstation</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-container">
+    <header class="app-header">
+      <h1>Audio Environment Workstation</h1>
+      <p>Modular audio processing, preset management, and custom filter FX</p>
+    </header>
+
+    <!-- Transport & File Operations -->
+    <section class="card control-bar">
+
+      <div class="file-group">
+        <label for="audio-upload" class="btn btn-primary">📁 Load Audio File</label>
+        <input type="file" id="audio-upload" accept="audio/*" hidden />
+        <span id="file-name" class="file-status">No audio file loaded</span>
+      </div>
+
+      <div class="playback-group">
+        <button id="btn-play" class="btn btn-success" disabled>▶ Play</button>
+        <button id="btn-stop" class="btn btn-danger" disabled>⏹ Stop</button>
+        <button id="btn-bypass" class="btn btn-secondary">⚡ Bypass: OFF</button>
+      </div>
+
+      <div class="preset-group">
+        <button id="btn-export-audio" class="btn btn-success" disabled>💾 Export Audio (.wav)</button>
+      </div>
+
+      <div class="preset-group">
+        <label for="preset-upload" class="btn btn-secondary">📥 Import Preset</label>
+        <input type="file" id="preset-upload" accept=".json,.preset.json" hidden />
+        <button id="btn-export-preset" class="btn btn-secondary">📤 Export Preset</button>
+      </div>
+    </section>
+
+    <main class="workspace-grid">
+      <!-- Highpass / Lowpass EQ Controls -->
+      <section class="card fx-panel">
+        <h2>Frequency Filters (EQ)</h2>
+        
+        <div class="control-row">
+          <label for="hp-cutoff">Highpass Cutoff (Hz): <span id="hp-val">300</span>Hz</label>
+          <input type="range" id="hp-cutoff" min="20" max="5000" value="300" step="10" />
+        </div>
+
+        <div class="control-row">
+          <label for="lp-cutoff">Lowpass Cutoff (Hz): <span id="lp-val">3400</span>Hz</label>
+          <input type="range" id="lp-cutoff" min="500" max="20000" value="3400" step="50" />
+        </div>
+      </section>
+
+    <!-- Audio Gain & Level Controls -->
+    <section class="card fx-panel">
+      <h2>Input & Level Controls</h2>
+      <div class="control-row">
+        <label for="input-gain">Input Trim / Boost: <span id="gain-val">0</span> dB</label>
+        <input type="range" id="input-gain" min="-20" max="20" value="0" step="1" />
+      </div>
+    </section>
+
+    <!-- Frequency Curves (Equalizer) -->
+    <section class="card fx-panel">
+      <h2>Frequency Shaping Curves</h2>
+      
+      <div class="control-row">
+        <label for="low-shelf">Low Frequencies (Bass): <span id="low-shelf-val">0</span> dB</label>
+        <input type="range" id="low-shelf" min="-24" max="12" value="0" step="1" />
+      </div>
+
+      <div class="control-row">
+        <label for="high-shelf">High Frequencies (Treble): <span id="high-shelf-val">0</span> dB</label>
+        <input type="range" id="high-shelf" min="-24" max="12" value="0" step="1" />
+      </div>
+    </section>
+
+      <!-- Custom Noise Generator Controls -->
+      <section class="card fx-panel">
+        <h2>Custom Noise Generator</h2>
+
+        <div class="control-row">
+          <label for="noise-type">Noise Type</label>
+          <select id="noise-type">
+            <option value="white">White Noise (Radio Static)</option>
+            <option value="brown" selected>Brown Noise (Wind / Low Rumble)</option>
+          </select>
+        </div>
+
+        <div class="control-row">
+          <label for="noise-volume">Noise Level: <span id="noise-val">5</span>%</label>
+          <input type="range" id="noise-volume" min="0" max="0.5" value="0.05" step="0.01" />
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>

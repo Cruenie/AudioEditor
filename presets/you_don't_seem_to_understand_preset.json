@@ -1,0 +1,14 @@
+{
+  "name": "You Don't Seem to Understand",
+  "version": "1.0",
+  "created": "2026-07-25T09:31:16.673Z",
+  "settings": {
+    "inputGainDb": 20,
+    "highpassCutoff": 620,
+    "lowpassCutoff": 1100,
+    "lowShelfGainDb": 12,
+    "highShelfGainDb": -24,
+    "noiseType": "brown",
+    "noiseVolume": 0.01
+  }
+}
